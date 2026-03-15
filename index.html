@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q3 Skills Test</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+ 
+        body {
+            background-color: #1a1a1a; 
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .registration-card {
+            background-color: rgba(0, 255, 255, 0.1); 
+            border: 1px solid #00ffff;
+            padding: 30px;
+            border-radius: 15px;
+            width: 500px;
+            display: flex;
+        }
+
+        .left-side {
+            flex: 1;
+            text-align: center;
+            border-right: 1px solid #00ffff;
+            padding-right: 20px;
+        }
+
+        .right-side {
+            flex: 1.5;
+            padding-left: 20px;
+        }
+
+        .profile-circle {
+            width: 100px;
+            height: 100px;
+            background-color: #ccc;
+            border-radius: 50%;
+            margin: 20px auto;
+        }
+
+        input {
+            width: 100%;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: none;
+            padding: 5px;
+        }
+
+        label {
+            font-size: 12px;
+            display: block;
+            color: #00ffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="registration-card">
+        <div class="left-side">
+            <div class="profile-circle"></div>
+            <input type="file" id="fileInput" class="form-control form-control-sm">
+            <button class="btn btn-info btn-sm mt-2 w-100">Upload Photo</button>
+        </div>
+
+        <div class="right-side">
+            <h2>REGISTRATION</h2>
+            <p>Please fill out all required fields accurately.</p>
+            
+            <label>First Name</label>
+            <input type="text" id="fName">
+
+            <label>Last Name</label>
+            <input type="text" id="lName">
+
+            <div class="d-flex gap-2">
+                <div style="width: 30%;">
+                    <label>Age</label>
+                    <input type="number" id="userAge">
+                </div>
+                <div style="width: 70%;">
+                    <label>Contact Number</label>
+                    <input type="text" id="userContact">
+                </div>
+            </div>
+
+            <label>Email</label>
+            <input type="email" id="userEmail">
+
+            <label>Password</label>
+            <input type="password" id="userPass">
+
+            <input type="checkbox" id="terms"> <small>I accept the <a href="https://www.google.com">Terms of Use</a></small>
+
+            <button class="btn btn-info w-100 mt-3" onclick="createAccount()">Create my account</button>
+            <button class="btn btn-light w-100 mt-2" onclick="cancelForm()">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+
+        function createAccount() {
+   
+            var name = document.getElementById("fName").value;
+            var accepted = document.getElementById("terms").checked;
+
+    
+            if (name !== "" && accepted) {
+                alert("Welcome, " + name + "! Your account has been created.");
+            } else {
+                alert("Please fill in your name and accept the terms!");
+            }
+        }
+
+        function cancelForm() {
+      
+            alert("Registration cancelled.");
+        }
+    </script>
+
+</body>
+</html>
